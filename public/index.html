@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Long Tail Radar — Solana token scanner</title>
+<meta name="description" content="AI agent that scans Solana long-tail tokens via the CoinGecko API, scores them transparently, and shows evidence-backed due-diligence memos.">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">📡</span>
+    <div>
+      <h1>Long Tail Radar</h1>
+      <p class="sub">Solana long-tail scanner · <span id="mode-badge" class="badge">…</span></p>
+    </div>
+  </div>
+  <button id="wallet-btn" class="btn btn-ghost">Connect Phantom</button>
+</header>
+
+<main>
+  <section class="status card">
+    <div><span class="dot" id="status-dot"></span><span id="status-text">Loading…</span></div>
+    <div class="status-meta"><span id="last-scan"></span><button id="rescan-btn" class="btn btn-small">↻ Scan now</button></div>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="board">Radar Board</button>
+    <button class="tab" data-tab="alerts">Alerts <span id="alert-count" class="pill">0</span></button>
+    <button class="tab" data-tab="watchlist">Watchlist <span id="watch-count" class="pill">0</span></button>
+  </nav>
+
+  <section id="tab-board" class="tabpane">
+    <div class="filters card">
+      <label>Min liquidity $<input id="f-minliq" type="number" value="0" min="0" step="1000"></label>
+      <label>Verdict
+        <select id="f-verdict">
+          <option value="">All</option><option>HOT</option><option>WATCH</option><option>CAUTION</option><option>AVOID</option>
+        </select>
+      </label>
+      <label>DEX
+        <select id="f-dex"><option value="">All</option></select>
+      </label>
+      <label class="check"><input id="f-hide-risk" type="checkbox"> Hide flagged risk</label>
+    </div>
+    <div id="board" class="board"></div>
+  </section>
+
+  <section id="tab-alerts" class="tabpane hidden">
+    <div id="alerts" class="alerts"></div>
+  </section>
+
+  <section id="tab-watchlist" class="tabpane hidden">
+    <p class="hint" id="watch-hint">Connect your Phantom wallet to keep a personal watchlist. Verification is a signed message only — no transaction, no mainnet spend.</p>
+    <div id="watchlist" class="board"></div>
+  </section>
+
+  <section id="detail" class="detail hidden"></section>
+</main>
+
+<footer>
+  <p>Data by CoinGecko API · Onchain data: Solana · Swap links via Jupiter · Explorer via Solscan</p>
+  <p class="fine">Radar scores are informational only — not financial advice. Always verify the evidence links before any decision.</p>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

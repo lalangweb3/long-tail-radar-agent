@@ -1,0 +1,436 @@
+{
+  "aXvhkgX93EHzifMF7urqTHq3mxo7Le4GWmGW1aZehrpE": [
+    {
+      "address": "nesL8T4uLiW46YSx2xwcdXTWED6LzdEhHitF4YmeFmwA",
+      "balance": "72725219",
+      "percentage": 7.3,
+      "is_contract": true
+    },
+    {
+      "address": "2FBTEmG4CL3p1s5hCnKNYRhifQKcnvP45tZaupqs3PQ3",
+      "balance": "32368036",
+      "percentage": 3.2,
+      "is_contract": false
+    },
+    {
+      "address": "Ugcqgf2pZJAA2Bh5Ag8B19qkMPgPdpfQ133MXBkgP6HR",
+      "balance": "33627430",
+      "percentage": 3.4,
+      "is_contract": false
+    },
+    {
+      "address": "iAerSs8h6yXkJahx44XJMCdBGaRETT7ejp3rsjfP6udy",
+      "balance": "17225663",
+      "percentage": 1.7,
+      "is_contract": false
+    },
+    {
+      "address": "FfSwpc4ey39d6vGfXgZCBdackjux9wBz8rPF2JYwKMJR",
+      "balance": "10743563",
+      "percentage": 1.1,
+      "is_contract": false
+    },
+    {
+      "address": "J4QGjmuCJHFrBFyFPsdNbxFg8ma1p7Bps6yLebLMT8vo",
+      "balance": "4881428",
+      "percentage": 0.5,
+      "is_contract": false
+    },
+    {
+      "address": "3aKCkLdkrduyVtA3KKP5mUrsnt1LxnHtUTR1eiQgms7R",
+      "balance": "2959407",
+      "percentage": 0.3,
+      "is_contract": false
+    },
+    {
+      "address": "asJ5vxqg6NKvvxgLFL7bjzP3uoKzraRWBAxHSHwwhcSX",
+      "balance": "2903402",
+      "percentage": 0.3,
+      "is_contract": false
+    },
+    {
+      "address": "rMCT5TS9BMJE6Cq1EwRqSkkGupkYeXtkrpGBGAvvBY2T",
+      "balance": "1654329",
+      "percentage": 0.2,
+      "is_contract": false
+    },
+    {
+      "address": "Cgrmh3A5ukPvsZMu1rkmpXUbhekxmnuqBdMxZz6MwKe2",
+      "balance": "911523",
+      "percentage": 0.1,
+      "is_contract": false
+    }
+  ],
+  "CQM25Vz556tnjQhp9kpAs4hovJomQxveVaQebpH7rHBE": [
+    {
+      "address": "W7LtfiREHudBmC3JDGP91GZs2878XGRCFyVN84C96TAw",
+      "balance": "117223802",
+      "percentage": 11.7,
+      "is_contract": false
+    },
+    {
+      "address": "7c5JFJL3feDKtZ9Q3e5rzJk6ns6X5VpD2muuKADCC6nU",
+      "balance": "68702574",
+      "percentage": 6.9,
+      "is_contract": false
+    },
+    {
+      "address": "BiMy9xauGMpCrmHMkX5ym38Z45S4HanSbGbJRVXGDWzc",
+      "balance": "36722035",
+      "percentage": 3.7,
+      "is_contract": false
+    },
+    {
+      "address": "HabA3jCHY4wDNcykis186e5N8z5jebhidKT7X3NCBa7q",
+      "balance": "28022798",
+      "percentage": 2.8,
+      "is_contract": false
+    },
+    {
+      "address": "vUzVSoycpEMQ5kAedXNn8nTFKQkSRZn4wbSEt9dq9Vdf",
+      "balance": "16397690",
+      "percentage": 1.6,
+      "is_contract": false
+    },
+    {
+      "address": "2CMi6nnWoUhR3HtLonY4Ne8Cn2TcCh8FWY2uSiHoHKXo",
+      "balance": "9357382",
+      "percentage": 0.9,
+      "is_contract": false
+    },
+    {
+      "address": "LwEDf5MKPkg4mpyAQkzfsdD4TP29aL4eJFxEAVhTJwpx",
+      "balance": "6810519",
+      "percentage": 0.7,
+      "is_contract": false
+    },
+    {
+      "address": "sAj3Fptg8SCdCwbszer5pLBgw22QVXQiSnA1omrGfJ47",
+      "balance": "3779872",
+      "percentage": 0.4,
+      "is_contract": false
+    },
+    {
+      "address": "HVN9JTysTmbBZ9dkBvGE3h2wKF7N81bhppfC46QvdPKR",
+      "balance": "1498422",
+      "percentage": 0.1,
+      "is_contract": false
+    },
+    {
+      "address": "2Z3ceEyzqpkC7YGedMsToqH6iJL74DrvKFL7SSfDSehE",
+      "balance": "1484906",
+      "percentage": 0.1,
+      "is_contract": false
+    }
+  ],
+  "1NyV6a3zKjnpq94dMHm71hJYMYvNWmXScKhh6pHrVSQB": [
+    {
+      "address": "gBpLo4LApqjGHYuithNuafJTDsS3SdFZiJsjn9GkXA5E",
+      "balance": "120506640",
+      "percentage": 12.1,
+      "is_contract": true
+    },
+    {
+      "address": "3RDj1sD1ZdXdx5SMpaQkUPErJCxXGPPSM8b9FEP3BvGr",
+      "balance": "85870060",
+      "percentage": 8.6,
+      "is_contract": false
+    },
+    {
+      "address": "xkNrkeLvsaBCG9dM9wEmQU5kcESMaoBYc9FYBVf4bGRy",
+      "balance": "59620647",
+      "percentage": 6,
+      "is_contract": false
+    },
+    {
+      "address": "77jUvCy9pLvwa4HrhRABSxZL351M6XvmBYFMVjm3waE2",
+      "balance": "33040724",
+      "percentage": 3.3,
+      "is_contract": false
+    },
+    {
+      "address": "4zr8ugMvVvFnsSBTekUFJRjZG8tG6QkhoEbjS2VR6VEg",
+      "balance": "15200165",
+      "percentage": 1.5,
+      "is_contract": false
+    },
+    {
+      "address": "s2kb3a52a5XM6vhDgx7ir6Uf3v91iMU8YeSAFGs3iMpB",
+      "balance": "9098906",
+      "percentage": 0.9,
+      "is_contract": false
+    },
+    {
+      "address": "X8tqyoJTBiWHxT2m1rJor6rLQwVY8PUVNVuPanry4XE9",
+      "balance": "8982418",
+      "percentage": 0.9,
+      "is_contract": false
+    },
+    {
+      "address": "4HXi9HyP3T9YFLZV4vbVJL4teNuPNbgoQc9PwXda3agt",
+      "balance": "3557619",
+      "percentage": 0.4,
+      "is_contract": false
+    },
+    {
+      "address": "yiiD8DvDxnJAviyvwv7hoGH7SdiUVtufo5Dfyijg9dmy",
+      "balance": "2453593",
+      "percentage": 0.2,
+      "is_contract": false
+    },
+    {
+      "address": "va1rytoqYJCFmJCxHqf6bf2s1K3uyX57Mx82RfFR8oYZ",
+      "balance": "1669229",
+      "percentage": 0.2,
+      "is_contract": false
+    }
+  ],
+  "AYHGDVmc815XuduUL2CeUa8D2vEed2qPeRQf1PZ1ofWc": [
+    {
+      "address": "qVFRbURZ1g8LgXurW5jq7JvhR4EEQpP9uxJV9j7Nz9og",
+      "balance": "156483424",
+      "percentage": 15.6,
+      "is_contract": false
+    },
+    {
+      "address": "epnHDwu9ivaBXPZFRTWzjiNXJz4jTBdvtCS7CfH6JF35",
+      "balance": "97580306",
+      "percentage": 9.8,
+      "is_contract": false
+    },
+    {
+      "address": "nL4def6CJR4egDpWjm8zmqHyhNfoKcDRaoKk2aykHQT7",
+      "balance": "65353525",
+      "percentage": 6.5,
+      "is_contract": false
+    },
+    {
+      "address": "NLCDdzZc61a1rRRCqxQTnXbPa4vWyoMRyPLLi4RkdK7E",
+      "balance": "42104967",
+      "percentage": 4.2,
+      "is_contract": false
+    },
+    {
+      "address": "316Y56GFnA5NP84UZPrYS979rUrbaxce3kLMyxBcPhgk",
+      "balance": "17157109",
+      "percentage": 1.7,
+      "is_contract": false
+    },
+    {
+      "address": "nfRiLa3e4VxRiTMeBF5gUAuTB2QRHVfD5JdeAPPcqSvC",
+      "balance": "11261554",
+      "percentage": 1.1,
+      "is_contract": false
+    },
+    {
+      "address": "72HMcySBnhBRhcJmYvLewAm9YDq773c6ApEP3iiox3VZ",
+      "balance": "10382995",
+      "percentage": 1,
+      "is_contract": false
+    },
+    {
+      "address": "M7LsZech2Gg5C15L7KRF9KwVbCbG2YsapdeBfxjpcPt6",
+      "balance": "4971165",
+      "percentage": 0.5,
+      "is_contract": false
+    },
+    {
+      "address": "DBJvPnin1CjV62q3JFv6jvmrwHEXYux4z65aXk17FfLb",
+      "balance": "2272139",
+      "percentage": 0.2,
+      "is_contract": false
+    },
+    {
+      "address": "9uUgpzWmmohBEWmxWh2Ng24QBTrcaNK3UxwNS2XSmKWe",
+      "balance": "2432815",
+      "percentage": 0.2,
+      "is_contract": false
+    }
+  ],
+  "ZiWggWWmEJfcBspmwtRZQHdNkDQMPtLuT7cEwhB5SQQp": [
+    {
+      "address": "xu8F1GjQ9Fj2jFN6NQitJZ69ratrg8Ljk8FQqwcMbJY1",
+      "balance": "168632014",
+      "percentage": 16.9,
+      "is_contract": true
+    },
+    {
+      "address": "FoGX6UcxXL3bHVjDwPSLsBc3JBsG1axrFfq2zaMmSqEL",
+      "balance": "125179675",
+      "percentage": 12.5,
+      "is_contract": false
+    },
+    {
+      "address": "Kt5Ajx7bDxLFeeFQada1qFDfUhVnwp6ARrM9kFjMXjLh",
+      "balance": "96372150",
+      "percentage": 9.6,
+      "is_contract": false
+    },
+    {
+      "address": "J7FUwnu7Vyw4PHD5yHMw9Av3pxvycCNzdMS8fVBqbvwZ",
+      "balance": "60530759",
+      "percentage": 6.1,
+      "is_contract": false
+    },
+    {
+      "address": "NGXXJfEKeB9DmZ3Z8HCJNQd9B9MHE92aJcNoGx7Ci6pP",
+      "balance": "23081822",
+      "percentage": 2.3,
+      "is_contract": false
+    },
+    {
+      "address": "6vnnXecUVaCr3i58FtXgzAejoeWNf39UvbdrCRAKotDg",
+      "balance": "18884831",
+      "percentage": 1.9,
+      "is_contract": false
+    },
+    {
+      "address": "bLQSucd7MwbqQSgiXTMdeUpvKVtS4ndb5UPWwXi78WrH",
+      "balance": "12162668",
+      "percentage": 1.2,
+      "is_contract": false
+    },
+    {
+      "address": "uEgkGUGcAXqJaZ83JkMWzuDFtSd7XqvohNWmAxr3yuCc",
+      "balance": "8121340",
+      "percentage": 0.8,
+      "is_contract": false
+    },
+    {
+      "address": "EW6irhDaiafeZWm5WQFxLDskVN6bCHnFmLk6NtSwNXgQ",
+      "balance": "4942502",
+      "percentage": 0.5,
+      "is_contract": false
+    },
+    {
+      "address": "YSmR1W8GD7fvBMmCyxtRZwqmVXPWncwNdQq3MS4DCYsS",
+      "balance": "2092239",
+      "percentage": 0.2,
+      "is_contract": false
+    }
+  ],
+  "9NGJaBNWfeMExLyrKeo5zgvseonPc6yczcdqHNpRyqHM": [
+    {
+      "address": "zC74Ak2ts94bYEbMHnwyDUxCNhJHcGx9U8xWd6HY2z7x",
+      "balance": "235707192",
+      "percentage": 23.6,
+      "is_contract": false
+    },
+    {
+      "address": "pEyVqLBRStbmpEAQv42Bick4dK3pH1At6mYBMMgfk9Wp",
+      "balance": "162322541",
+      "percentage": 16.2,
+      "is_contract": false
+    },
+    {
+      "address": "M8eAtrG4DHP8cTwFhHiS5BFk4YruzwcEpaTrtybKugBt",
+      "balance": "65810945",
+      "percentage": 6.6,
+      "is_contract": false
+    },
+    {
+      "address": "xi2MxYBPqftGeTHHSKSwY6wJ8eF2kwpfGRuu7vjhfGCH",
+      "balance": "41850861",
+      "percentage": 4.2,
+      "is_contract": false
+    },
+    {
+      "address": "3ednegKC87NdTYZ2RRstE5SWXd3E12JLStWTtuvBi9od",
+      "balance": "23018351",
+      "percentage": 2.3,
+      "is_contract": false
+    },
+    {
+      "address": "k2X2r57keLRLSrwMC32xvzVJQz1YwjyvtHEBzvQJWPgi",
+      "balance": "21823844",
+      "percentage": 2.2,
+      "is_contract": false
+    },
+    {
+      "address": "p46L7k3oCEXZaJ8aWwMFPeMSv49djVfWgbq3pWfukJZm",
+      "balance": "14816947",
+      "percentage": 1.5,
+      "is_contract": false
+    },
+    {
+      "address": "2TvTbMNhi8jTvK8dnYz8z4M7TEdse1F6w9nrNEFAiiaf",
+      "balance": "7601679",
+      "percentage": 0.8,
+      "is_contract": false
+    },
+    {
+      "address": "u7pK2Q6TxqfcUztsJpx2HrBDM5ybnH5CWWJQ1yxiPW7K",
+      "balance": "3373629",
+      "percentage": 0.3,
+      "is_contract": false
+    },
+    {
+      "address": "XjSJZCGK3FUtMS7yTj6XeJc23iaQfowHFMxq7PCrBBpU",
+      "balance": "3674012",
+      "percentage": 0.4,
+      "is_contract": false
+    }
+  ],
+  "c2z6f4zuiNw8qG1r596FkkKnCSkhnQJUv1bHbGKsVwGj": [
+    {
+      "address": "2LrtvQegkxKqWTn3L8PWDGm2Xt1wZ58eDFTqp2u4BeNT",
+      "balance": "234362168",
+      "percentage": 23.4,
+      "is_contract": true
+    },
+    {
+      "address": "ThgvcuKFahc5krC9cDtubPe5a8dDWCBjesxb398vAvc3",
+      "balance": "240443953",
+      "percentage": 24,
+      "is_contract": false
+    },
+    {
+      "address": "bEwTmFPgafK5UurweLnfqWQLpoeEAcqnMi1dtpyp3Fhu",
+      "balance": "115044468",
+      "percentage": 11.5,
+      "is_contract": false
+    },
+    {
+      "address": "wbEfBv3j155ioNF6WTAAB2PLKcvHYz3GZHF9z7wQYrAg",
+      "balance": "90354227",
+      "percentage": 9,
+      "is_contract": false
+    },
+    {
+      "address": "HrTKhRftrA31dCP93Fi8rHhzLzmsSHRyW8rAAijZMSwP",
+      "balance": "58273211",
+      "percentage": 5.8,
+      "is_contract": false
+    },
+    {
+      "address": "n7vFrez3ffGJYSw4TGYybHGqyn7K51vfrFf6MkxJmkMQ",
+      "balance": "33498459",
+      "percentage": 3.3,
+      "is_contract": false
+    },
+    {
+      "address": "7cGLAMgupCmd4TwLHhNVUWKMyTy5g9vp1EcA5wxEoyV7",
+      "balance": "15171753",
+      "percentage": 1.5,
+      "is_contract": false
+    },
+    {
+      "address": "8mVhdVKbSeH38xSrX6LLYX5uP1TT3WYb1qGxLW3zy3Kr",
+      "balance": "9329537",
+      "percentage": 0.9,
+      "is_contract": false
+    },
+    {
+      "address": "GkZFEAhMNxQHYD5k3Jnr46h8AF5WMRkyaxFCNh2xXEG3",
+      "balance": "7719515",
+      "percentage": 0.8,
+      "is_contract": false
+    },
+    {
+      "address": "ZV1Jz9yifX6YBn7Z7B3d27f4LrC6xRmZU3MrMx4nLNdj",
+      "balance": "5802708",
+      "percentage": 0.6,
+      "is_contract": false
+    }
+  ]
+}

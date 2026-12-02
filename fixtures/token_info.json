@@ -1,0 +1,214 @@
+{
+  "data": [
+    {
+      "id": "solana_aXvhkgX93EHzifMF7urqTHq3mxo7Le4GWmGW1aZehrpE",
+      "type": "token",
+      "attributes": {
+        "address": "aXvhkgX93EHzifMF7urqTHq3mxo7Le4GWmGW1aZehrpE",
+        "name": "Solaris",
+        "symbol": "SLRS",
+        "image_url": "https://example.com/token/slrs.png",
+        "coingecko_coin_id": null,
+        "decimals": 6,
+        "total_supply": "1323932648",
+        "price_usd": "0.14642121",
+        "fdv_usd": "4800000",
+        "total_reserve_in_usd": "1200000",
+        "volume_24h": "850000",
+        "market_cap_usd": "3000000",
+        "gt_score": 82,
+        "mint_authority": null,
+        "freeze_authority": null,
+        "is_honeypot": false,
+        "buy_tax": 0,
+        "sell_tax": 0,
+        "holder_count": 12400,
+        "websites": [
+          "https://slrs.example"
+        ],
+        "twitter_handle": "slrs",
+        "telegram_handle": null
+      }
+    },
+    {
+      "id": "solana_CQM25Vz556tnjQhp9kpAs4hovJomQxveVaQebpH7rHBE",
+      "type": "token",
+      "attributes": {
+        "address": "CQM25Vz556tnjQhp9kpAs4hovJomQxveVaQebpH7rHBE",
+        "name": "Nebula Finance",
+        "symbol": "NEB",
+        "image_url": "https://example.com/token/neb.png",
+        "coingecko_coin_id": null,
+        "decimals": 6,
+        "total_supply": "1400348098",
+        "price_usd": "0.19718274",
+        "fdv_usd": "3120000",
+        "total_reserve_in_usd": "780000",
+        "volume_24h": "1100000",
+        "market_cap_usd": "1950000",
+        "gt_score": 78,
+        "mint_authority": null,
+        "freeze_authority": null,
+        "is_honeypot": false,
+        "buy_tax": 0,
+        "sell_tax": 0,
+        "holder_count": 8900,
+        "websites": [
+          "https://neb.example"
+        ],
+        "twitter_handle": "neb",
+        "telegram_handle": null
+      }
+    },
+    {
+      "id": "solana_1NyV6a3zKjnpq94dMHm71hJYMYvNWmXScKhh6pHrVSQB",
+      "type": "token",
+      "attributes": {
+        "address": "1NyV6a3zKjnpq94dMHm71hJYMYvNWmXScKhh6pHrVSQB",
+        "name": "MoonPup",
+        "symbol": "MPUP",
+        "image_url": "https://example.com/token/mpup.png",
+        "coingecko_coin_id": null,
+        "decimals": 6,
+        "total_supply": "819607258",
+        "price_usd": "0.00049095",
+        "fdv_usd": "1280000",
+        "total_reserve_in_usd": "320000",
+        "volume_24h": "210000",
+        "market_cap_usd": "800000",
+        "gt_score": 64,
+        "mint_authority": null,
+        "freeze_authority": "FrZ7kP2mQ9xRtYvBnW4sL8dHjKc3vXzA1qE5tR8uY",
+        "is_honeypot": false,
+        "buy_tax": 0,
+        "sell_tax": 0,
+        "holder_count": 3800,
+        "websites": [
+          "https://mpup.example"
+        ],
+        "twitter_handle": "mpup",
+        "telegram_handle": null
+      }
+    },
+    {
+      "id": "solana_AYHGDVmc815XuduUL2CeUa8D2vEed2qPeRQf1PZ1ofWc",
+      "type": "token",
+      "attributes": {
+        "address": "AYHGDVmc815XuduUL2CeUa8D2vEed2qPeRQf1PZ1ofWc",
+        "name": "Orbit Protocol",
+        "symbol": "ORBT",
+        "image_url": "https://example.com/token/orbt.png",
+        "coingecko_coin_id": null,
+        "decimals": 6,
+        "total_supply": "562987208",
+        "price_usd": "0.00056042",
+        "fdv_usd": "720000",
+        "total_reserve_in_usd": "180000",
+        "volume_24h": "95000",
+        "market_cap_usd": "450000",
+        "gt_score": 58,
+        "mint_authority": null,
+        "freeze_authority": null,
+        "is_honeypot": false,
+        "buy_tax": 0,
+        "sell_tax": 0,
+        "holder_count": 2100,
+        "websites": [
+          "https://orbt.example"
+        ],
+        "twitter_handle": "orbt",
+        "telegram_handle": null
+      }
+    },
+    {
+      "id": "solana_ZiWggWWmEJfcBspmwtRZQHdNkDQMPtLuT7cEwhB5SQQp",
+      "type": "token",
+      "attributes": {
+        "address": "ZiWggWWmEJfcBspmwtRZQHdNkDQMPtLuT7cEwhB5SQQp",
+        "name": "DuskCat",
+        "symbol": "DCAT",
+        "image_url": "https://example.com/token/dcat.png",
+        "coingecko_coin_id": null,
+        "decimals": 6,
+        "total_supply": "699938536",
+        "price_usd": "0.00019024",
+        "fdv_usd": "192000",
+        "total_reserve_in_usd": "48000",
+        "volume_24h": "22000",
+        "market_cap_usd": "120000",
+        "gt_score": 41,
+        "mint_authority": "MnT9xQ2vL4sK8dFjH3wE6rT1yU5iO0pA7sD3fG9hJ",
+        "freeze_authority": null,
+        "is_honeypot": false,
+        "buy_tax": 0,
+        "sell_tax": 0,
+        "holder_count": 640,
+        "websites": [
+          "https://dcat.example"
+        ],
+        "twitter_handle": "dcat",
+        "telegram_handle": null
+      }
+    },
+    {
+      "id": "solana_9NGJaBNWfeMExLyrKeo5zgvseonPc6yczcdqHNpRyqHM",
+      "type": "token",
+      "attributes": {
+        "address": "9NGJaBNWfeMExLyrKeo5zgvseonPc6yczcdqHNpRyqHM",
+        "name": "VoidMeme",
+        "symbol": "VOID",
+        "image_url": "https://example.com/token/void.png",
+        "coingecko_coin_id": null,
+        "decimals": 6,
+        "total_supply": "1418098718",
+        "price_usd": "0.00018050",
+        "fdv_usd": "100000",
+        "total_reserve_in_usd": "25000",
+        "volume_24h": "8000",
+        "market_cap_usd": "62500",
+        "gt_score": 33,
+        "mint_authority": "MnT2bN8cV5xK1jH7wQ3eR9tY6uI4oP0aS8dF2gH5jK",
+        "freeze_authority": null,
+        "is_honeypot": false,
+        "buy_tax": 2,
+        "sell_tax": 3,
+        "holder_count": 320,
+        "websites": [
+          "https://void.example"
+        ],
+        "twitter_handle": "void",
+        "telegram_handle": null
+      }
+    },
+    {
+      "id": "solana_c2z6f4zuiNw8qG1r596FkkKnCSkhnQJUv1bHbGKsVwGj",
+      "type": "token",
+      "attributes": {
+        "address": "c2z6f4zuiNw8qG1r596FkkKnCSkhnQJUv1bHbGKsVwGj",
+        "name": "RugPot",
+        "symbol": "RUGP",
+        "image_url": "https://example.com/token/rugp.png",
+        "coingecko_coin_id": null,
+        "decimals": 6,
+        "total_supply": "833844304",
+        "price_usd": "0.00015471",
+        "fdv_usd": "24000",
+        "total_reserve_in_usd": "6000",
+        "volume_24h": "3000",
+        "market_cap_usd": "15000",
+        "gt_score": 12,
+        "mint_authority": "MnT5mB3qW8eR2tY9uI6oP1aS4dF7gH0jK3lZ6xC9vN",
+        "freeze_authority": "FrZ2kM8nB4vC7xQ1wE5rT9yU3iO6pA0sD8fG4hJ7kL",
+        "is_honeypot": true,
+        "buy_tax": 9,
+        "sell_tax": 12,
+        "holder_count": 90,
+        "websites": [
+          "https://rugp.example"
+        ],
+        "twitter_handle": "rugp",
+        "telegram_handle": null
+      }
+    }
+  ]
+}

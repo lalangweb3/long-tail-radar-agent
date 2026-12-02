@@ -1,0 +1,19 @@
+{
+  "coins": [
+    {
+      "item": {
+        "id": "solana",
+        "coin_id": 4128,
+        "name": "Solana",
+        "symbol": "SOL",
+        "market_cap_rank": 5,
+        "thumb": "",
+        "small": "",
+        "large": "",
+        "slug": "solana",
+        "price_btc": 0.00251,
+        "score": 0
+      }
+    }
+  ]
+}

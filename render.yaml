@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: long-tail-radar-agent
+    env: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: COINGECKO_API_TYPE
+        value: demo
+      # COINGECKO_API_KEY: set in the Render dashboard (never in this file)

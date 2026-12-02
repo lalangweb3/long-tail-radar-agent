@@ -1,0 +1,22 @@
+[
+  {
+    "id": "solana",
+    "symbol": "sol",
+    "name": "Solana",
+    "image": "",
+    "market_cap_rank": 5,
+    "usd": 242.15,
+    "usd_24h_vol": 3200000000,
+    "usd_24h_change": 3.2
+  },
+  {
+    "id": "bonk",
+    "symbol": "bonk",
+    "name": "Bonk",
+    "image": "",
+    "market_cap_rank": 68,
+    "usd": 0.0000214,
+    "usd_24h_vol": 410000000,
+    "usd_24h_change": 11.8
+  }
+]
