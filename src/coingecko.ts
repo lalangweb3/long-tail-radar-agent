@@ -1,5 +1,3 @@
-import * as fs from "fs";
-import * as path from "path";
 import { COINGECKO_BASE, COINGECKO_HEADER, RATE_LIMIT_PER_MIN, config } from "./config";
 import type { OhlcvPoint, Pool, TokenInfo, TopHolder } from "./types";
 
@@ -14,12 +12,22 @@ import type { OhlcvPoint, Pool, TokenInfo, TopHolder } from "./types";
  *   Flip to live by filling .env — no code change needed.
  */
 
-const FIXTURE_DIR = path.join(__dirname, "..", "fixtures");
-
-function readFixture<T>(name: string): T {
-  const raw = fs.readFileSync(path.join(FIXTURE_DIR, name), "utf8");
-  return JSON.parse(raw) as T;
-}
+// Fixtures are loaded via static require() so Vercel's file tracer (nft)
+// bundles the JSON into the serverless function. A dynamic
+// fs.readFileSync(path.join(...)) is not traceable and breaks in the lambda
+// (ENOENT /var/fixtures/...). Static require() also avoids TS6059, which an
+// `import` of JSON outside rootDir "src" would trigger.
+const newPoolsFixture = require("../fixtures/new_pools.json") as unknown as PoolListResponse;
+const trendingPoolsFixture = require("../fixtures/trending_pools.json") as unknown as PoolListResponse;
+const tokenInfoFixture = require("../fixtures/token_info.json") as unknown as { data: TokenInfo[] };
+const topHoldersFixture = require("../fixtures/top_holders.json") as unknown as Record<string, TopHolder[]>;
+const ohlcvFixture = require("../fixtures/ohlcv.json") as unknown as Record<
+  string,
+  Array<[number, number, number, number, number, number]>
+>;
+const tokenPriceFixture = require("../fixtures/token_price.json") as unknown as Record<string, string>;
+const topGainersLosersFixture = require("../fixtures/top_gainers_losers.json") as unknown;
+const searchTrendingFixture = require("../fixtures/search_trending.json") as unknown;
 
 /** Simple token-bucket limiter: at most RATE_LIMIT_PER_MIN calls per minute. */
 class RateLimiter {
@@ -93,13 +101,13 @@ export class CoinGeckoClient {
 
   /** New pools on Solana, most recent first. */
   async newPools(): Promise<Pool[]> {
-    if (this.mode === "sample") return readFixture<PoolListResponse>("new_pools.json").data;
+    if (this.mode === "sample") return newPoolsFixture.data;
     return (await httpGet<PoolListResponse>("/onchain/networks/solana/new_pools")).data;
   }
 
   /** Trending pools on Solana. */
   async trendingPools(): Promise<Pool[]> {
-    if (this.mode === "sample") return readFixture<PoolListResponse>("trending_pools.json").data;
+    if (this.mode === "sample") return trendingPoolsFixture.data;
     return (await httpGet<PoolListResponse>("/onchain/networks/solana/trending_pools")).data;
   }
 
@@ -110,7 +118,7 @@ export class CoinGeckoClient {
    */
   async megafilter(minLiquidityUsd = 10000): Promise<Pool[]> {
     if (this.mode === "sample") {
-      const all = readFixture<PoolListResponse>("new_pools.json").data;
+      const all = newPoolsFixture.data;
       return all.filter((p) => parseFloat(p.attributes.reserve_in_usd || "0") >= minLiquidityUsd);
     }
     const qs = new URLSearchParams({
@@ -124,7 +132,7 @@ export class CoinGeckoClient {
   /** Token info (incl. security signals: mint/freeze authority, taxes). */
   async tokenInfo(address: string): Promise<TokenInfo | null> {
     if (this.mode === "sample") {
-      const all = readFixture<{ data: TokenInfo[] }>("token_info.json").data;
+      const all = tokenInfoFixture.data;
       return all.find((t) => t.attributes.address === address) ?? null;
     }
     try {
@@ -138,7 +146,7 @@ export class CoinGeckoClient {
   /** Top holders of a token. */
   async topHolders(address: string): Promise<TopHolder[]> {
     if (this.mode === "sample") {
-      const all = readFixture<Record<string, TopHolder[]>>("top_holders.json");
+      const all = topHoldersFixture;
       return all[address] ?? [];
     }
     try {
@@ -153,7 +161,7 @@ export class CoinGeckoClient {
   /** OHLCV candles for a pool. timeframe: minute|hour|day (e.g. "hour"). */
   async poolOhlcv(poolAddress: string, timeframe = "hour", limit = 48): Promise<OhlcvPoint[]> {
     if (this.mode === "sample") {
-      const all = readFixture<Record<string, Array<[number, number, number, number, number, number]>>>("ohlcv.json");
+      const all = ohlcvFixture;
       const list = all[poolAddress] ?? [];
       return list.slice(-limit).map(([timestamp, open, high, low, close, volume]) => ({ timestamp, open, high, low, close, volume }));
     }
@@ -178,7 +186,7 @@ export class CoinGeckoClient {
   /** Batch token prices (up to 30 Demo / 50 Analyst per request). */
   async tokenPrices(addresses: string[]): Promise<Record<string, string>> {
     if (this.mode === "sample") {
-      return readFixture<Record<string, string>>("token_price.json");
+      return tokenPriceFixture;
     }
     const joined = addresses.join("%2C");
     const res = await httpGet<{ data: { attributes: { token_prices: Record<string, string> } } }>(
@@ -189,13 +197,13 @@ export class CoinGeckoClient {
 
   /** Top gainers / losers across CoinGecko (market context). */
   async topGainersLosers(): Promise<unknown> {
-    if (this.mode === "sample") return readFixture<unknown>("top_gainers_losers.json");
+    if (this.mode === "sample") return topGainersLosersFixture;
     return httpGet("/coins/top_gainers_losers?vs_currency=usd&duration=24h");
   }
 
   /** Trending search terms / coins (market context). */
   async searchTrending(): Promise<unknown> {
-    if (this.mode === "sample") return readFixture<unknown>("search_trending.json");
+    if (this.mode === "sample") return searchTrendingFixture;
     return httpGet("/search/trending");
   }
 }
