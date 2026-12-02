@@ -1,1 +1,1 @@
-{"$schema":"https://openapi.vercel.sh/vercel.json","buildCommand":"npm run build","rewrites":[{"destination":"/api/index?path=:path*","source":"/api/:path*"},{"destination":"/index.html","source":"/"}]}
+{"$schema":"https://openapi.vercel.sh/vercel.json","buildCommand":"npm run build","redirects":[{"destination":"/index.html","permanent":false,"source":"/"}],"rewrites":[{"destination":"/api/index?path=:path*","source":"/api/:path*"}]}

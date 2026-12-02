@@ -38,7 +38,10 @@ function serveStatic(req: http.IncomingMessage, res: http.ServerResponse): boole
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
-    const p = url.pathname;
+    // On Vercel /api/* is rewritten to /api/index?path=:path*, so the
+    // original endpoint arrives as a query param; use it as the effective path.
+    const qpath = url.searchParams.get("path");
+    const p = qpath ? "/api/" + qpath.replace(/^\/+/, "") : url.pathname;
 
     if (p === "/api/health") {
       return sendJson(res, 200, { ok: true, mode: client.mode, apiType: config.apiType, time: new Date().toISOString() });
@@ -55,6 +58,9 @@ const server = http.createServer(async (req, res) => {
       });
     }
     if (p === "/api/radar") {
+      // In serverless the boot scan may not have finished on first hit;
+      // run one now so the board is populated on first load.
+      if (!store.latest) await runScan();
       if (!store.latest) return sendJson(res, 200, { tokens: [], mode: client.mode, scannedAt: null, note: "No scan yet — starting one now." });
       return sendJson(res, 200, { tokens: store.latest.tokens, mode: store.latest.mode, scannedAt: store.latest.finishedAt, poolsSeen: store.latest.poolsSeen });
     }
