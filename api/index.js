@@ -34,7 +34,10 @@ async function ensureScan() {
 
 module.exports = async (req, res) => {
   const url = new URL(req.url, "http://localhost");
-  const p = url.pathname;
+  // Vercel rewrites /api/* to /api/index?path=:path*, so the original
+  // endpoint arrives as a query param; use it as the effective path.
+  const qpath = url.searchParams.get("path");
+  const p = qpath ? "/api/" + qpath.replace(/^\/+/, "") : url.pathname;
   try {
     if (p === "/api/health") return res.status(200).json({ ok: true, mode: client.mode, apiType: config.apiType, time: new Date().toISOString() });
     if (p === "/api/status") {
