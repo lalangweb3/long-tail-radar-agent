@@ -12,22 +12,30 @@ import type { OhlcvPoint, Pool, TokenInfo, TopHolder } from "./types";
  *   Flip to live by filling .env — no code change needed.
  */
 
-// Fixtures are loaded via static require() so Vercel's file tracer (nft)
-// bundles the JSON into the serverless function. A dynamic
-// fs.readFileSync(path.join(...)) is not traceable and breaks in the lambda
-// (ENOENT /var/fixtures/...). Static require() also avoids TS6059, which an
-// `import` of JSON outside rootDir "src" would trigger.
-const newPoolsFixture = require("../fixtures/new_pools.json") as unknown as PoolListResponse;
-const trendingPoolsFixture = require("../fixtures/trending_pools.json") as unknown as PoolListResponse;
-const tokenInfoFixture = require("../fixtures/token_info.json") as unknown as { data: TokenInfo[] };
-const topHoldersFixture = require("../fixtures/top_holders.json") as unknown as Record<string, TopHolder[]>;
-const ohlcvFixture = require("../fixtures/ohlcv.json") as unknown as Record<
-  string,
-  Array<[number, number, number, number, number, number]>
->;
-const tokenPriceFixture = require("../fixtures/token_price.json") as unknown as Record<string, string>;
-const topGainersLosersFixture = require("../fixtures/top_gainers_losers.json") as unknown;
-const searchTrendingFixture = require("../fixtures/search_trending.json") as unknown;
+// Sample data lives in ./fixtures (generated from fixtures/*.json by
+// `npm run fixtures`) so it is part of the compiled JS. Loading the JSON
+// from disk does not work on Vercel: the serverless bundle is flat
+// (dist/ is stripped) and neither dynamic file reads nor static require()
+// of the JSON resolve correctly in the lambda.
+import {
+  newPools as newPoolsData,
+  ohlcv as ohlcvData,
+  searchTrending as searchTrendingData,
+  tokenInfo as tokenInfoData,
+  tokenPrice as tokenPriceData,
+  topGainersLosers as topGainersLosersData,
+  topHolders as topHoldersData,
+  trendingPools as trendingPoolsData,
+} from "./fixtures";
+
+const newPoolsFixture = newPoolsData as unknown as PoolListResponse;
+const trendingPoolsFixture = trendingPoolsData as unknown as PoolListResponse;
+const tokenInfoFixture = tokenInfoData as unknown as { data: TokenInfo[] };
+const topHoldersFixture = topHoldersData as unknown as Record<string, TopHolder[]>;
+const ohlcvFixture = ohlcvData as unknown as Record<string, Array<[number, number, number, number, number, number]>>;
+const tokenPriceFixture = tokenPriceData as unknown as Record<string, string>;
+const topGainersLosersFixture = topGainersLosersData as unknown;
+const searchTrendingFixture = searchTrendingData as unknown;
 
 /** Simple token-bucket limiter: at most RATE_LIMIT_PER_MIN calls per minute. */
 class RateLimiter {
