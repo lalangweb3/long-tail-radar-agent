@@ -1,6 +1,6 @@
 import { CoinGeckoClient } from "./coingecko";
 import { config } from "./config";
-import { buildMemo, fmt, scoreToken } from "./scoring";
+import { buildMemo, fmt, hasHolderData, isStablecoin, scoreToken } from "./scoring";
 import { store } from "./store";
 import type { Alert, EvidenceLink, Pool, ScanResult, ScoredToken } from "./types";
 
@@ -44,6 +44,17 @@ async function enrich(pool: Pool): Promise<ScoredToken> {
   const symbol = info?.attributes.symbol ?? a.name.split("/")[0].trim();
   const name = info?.attributes.name ?? a.name;
 
+  // Filter flags: stablecoins rank last; tokens without holder data are
+  // provisional — never HOT/WATCH at the top. Score total is left untouched
+  // for transparency; only the verdict is capped and a flag is added.
+  const stablecoin = isStablecoin(symbol, name);
+  const dataIncomplete = !hasHolderData(topHolders, info?.attributes.holder_count ?? null);
+  if (dataIncomplete) {
+    if (!score.riskFlags.includes("incomplete-data")) score.riskFlags.push("incomplete-data");
+    score.reasons.push("Holder data unavailable — score is provisional");
+    if (score.verdict === "HOT" || score.verdict === "WATCH") score.verdict = "CAUTION";
+  }
+
   const token: ScoredToken = {
     tokenAddress: mint,
     symbol,
@@ -65,6 +76,8 @@ async function enrich(pool: Pool): Promise<ScoredToken> {
     memo: "",
     evidence: [],
     scannedAt: new Date().toISOString(),
+    stablecoin,
+    dataIncomplete,
   };
   token.memo = buildMemo({
     symbol,
@@ -89,10 +102,14 @@ function deriveAlerts(tokens: ScoredToken[], prevScores: Map<string, number>): A
   for (const t of tokens) {
     const prev = prevScores.get(t.tokenAddress);
     if (prev === undefined) {
-      if (t.score.total >= 75) {
-        alerts.push({ id: `a-${Date.now()}-${t.tokenAddress.slice(0, 8)}`, type: "new_hot", tokenAddress: t.tokenAddress, symbol: t.symbol, message: `New HOT token: ${t.symbol} scored ${t.score.total}/100 on first sighting.`, score: t.score.total, createdAt: now });
-      } else if (t.score.total >= 50) {
-        alerts.push({ id: `a-${Date.now()}-${t.tokenAddress.slice(0, 8)}`, type: "new_watch", tokenAddress: t.tokenAddress, symbol: t.symbol, message: `New token on watch: ${t.symbol} scored ${t.score.total}/100 (${t.score.verdict}).`, score: t.score.total, createdAt: now });
+      // No new_hot/new_watch for stablecoins or tokens without holder data —
+      // their scores are provisional. risk_flag alerts still fire for all.
+      if (!t.stablecoin && !t.dataIncomplete) {
+        if (t.score.total >= 75) {
+          alerts.push({ id: `a-${Date.now()}-${t.tokenAddress.slice(0, 8)}`, type: "new_hot", tokenAddress: t.tokenAddress, symbol: t.symbol, message: `New HOT token: ${t.symbol} scored ${t.score.total}/100 on first sighting.`, score: t.score.total, createdAt: now });
+        } else if (t.score.total >= 50) {
+          alerts.push({ id: `a-${Date.now()}-${t.tokenAddress.slice(0, 8)}`, type: "new_watch", tokenAddress: t.tokenAddress, symbol: t.symbol, message: `New token on watch: ${t.symbol} scored ${t.score.total}/100 (${t.score.verdict}).`, score: t.score.total, createdAt: now });
+        }
       }
     } else if (t.score.total - prev >= 15) {
       alerts.push({ id: `a-${Date.now()}-${t.tokenAddress.slice(0, 8)}`, type: "score_jump", tokenAddress: t.tokenAddress, symbol: t.symbol, message: `${t.symbol} jumped ${prev} → ${t.score.total} (+${(t.score.total - prev).toFixed(0)}).`, score: t.score.total, createdAt: now });
@@ -160,7 +177,11 @@ export async function runScan(): Promise<ScanResult> {
       console.warn(`enrich ${pool.attributes.address} failed:`, (e as Error).message);
     }
   }
-  tokens.sort((a, b) => b.score.total - a.score.total);
+  // Tiered ranking: (0) non-stablecoin with holder data, (1) non-stablecoin
+  // without holder data, (2) stablecoins last — each tier by score desc.
+  // Stablecoins and data-incomplete tokens never sit at the top of the board.
+  const tier = (t: ScoredToken) => (t.stablecoin ? 2 : t.dataIncomplete ? 1 : 0);
+  tokens.sort((a, b) => tier(a) - tier(b) || b.score.total - a.score.total);
 
   // 3. Alerts vs previous scan.
   const prevScores = store.previousScores();

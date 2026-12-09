@@ -118,8 +118,34 @@ export function scoreToken({ pool, info, topHolders }: ScoreInputs): ScoreBreakd
   return { liquidity, holders, momentum, risk, total, verdict: verdictFor(total), reasons, riskFlags };
 }
 
-export function fmt(n: number): string {
-  if (n >= 1e9) return `${(n / 1e9).toFixed(2)}B`;
+/**
+ * Stablecoin detection — by symbol/name ONLY, never by price.
+ * A price-based check would false-positive on tokens that happen to trade
+ * near $1 (e.g. a token priced $1.0002 that is not a stablecoin).
+ */
+const STABLECOIN_SYMBOLS = new Set([
+  "USD", "USDC", "USDT", "DAI", "USDS", "USD1", "USDE", "USDD", "PYUSD",
+  "FDUSD", "TUSD", "EURC", "EURS", "SLUSD", "GUSD", "USDP", "USDJ", "FRAX",
+  "LUSD", "MIM", "OUSD", "BUSD", "UST", "USTC", "SUSD", "USDN", "USDB",
+  "USDX", "AUSD", "XUSD", "ZUSD", "USDK", "USDA", "USDO", "USDG", "EUSD",
+  "CUSD", "DUSD", "HUSD", "PAX", "USDP",
+]);
+
+export function isStablecoin(symbol: string, name: string): boolean {
+  const sym = (symbol || "").trim().toUpperCase();
+  if (STABLECOIN_SYMBOLS.has(sym)) return true;
+  const n = (name || "").toUpperCase();
+  // "… USD" / "… STABLECOIN" as whole words in the token name.
+  return /\bUSD\b/.test(n) || /\bSTABLECOIN\b/.test(n) || /\bUS DOLLAR\b/.test(n);
+}
+
+/** Holder data counts as present when the top-holders list is non-empty
+ *  or a holder count was returned. Empty top_holders + null count = no data. */
+export function hasHolderData(topHolders: TopHolder[], holderCount: number | null): boolean {
+  return (topHolders?.length ?? 0) > 0 || holderCount != null;
+}
+
+export function fmt(n: number): string {  if (n >= 1e9) return `${(n / 1e9).toFixed(2)}B`;
   if (n >= 1e6) return `${(n / 1e6).toFixed(2)}M`;
   if (n >= 1e3) return `${(n / 1e3).toFixed(1)}K`;
   return n.toFixed(0);

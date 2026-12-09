@@ -125,6 +125,10 @@ export interface ScoredToken {
   memo: string;
   evidence: EvidenceLink[];
   scannedAt: string; // ISO
+  // Filter flags (see scoring.ts / scanner.ts): stablecoins rank last and
+  // tokens without holder data are marked provisional, never HOT/WATCH.
+  stablecoin?: boolean;
+  dataIncomplete?: boolean;
 }
 
 export interface Alert {
