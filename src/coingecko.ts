@@ -144,7 +144,19 @@ export class CoinGeckoClient {
       return all.find((t) => t.attributes.address === address) ?? null;
     }
     try {
-      return (await httpGet<TokenInfoResponse>(`/onchain/networks/solana/tokens/${address}/info`)).data;
+      const info = (await httpGet<TokenInfoResponse>(`/onchain/networks/solana/tokens/${address}/info`)).data;
+      // Live API encodes security fields as "yes"/"no"/"unknown" strings —
+      // "unknown" is truthy, so normalize before scoring ever sees them.
+      const a = info.attributes as unknown as Record<string, unknown>;
+      const yesNo = (v: unknown) => (v === true || v === "yes" ? true : v === false || v === "no" ? false : null);
+      a.is_honeypot = yesNo(a.is_honeypot);
+      a.mint_authority = yesNo(a.mint_authority) ? "live" : null;
+      a.freeze_authority = yesNo(a.freeze_authority) ? "live" : null;
+      const holders = a.holders as { count?: number; distribution_percentage?: { top_10?: string } } | undefined;
+      if (holders?.count != null) a.holder_count = holders.count;
+      const top10 = holders?.distribution_percentage?.top_10;
+      if (top10 != null) a.top10_share = parseFloat(top10);
+      return info;
     } catch (e) {
       console.warn(`tokenInfo ${address} failed:`, (e as Error).message);
       return null;

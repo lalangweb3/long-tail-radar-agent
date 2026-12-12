@@ -54,7 +54,9 @@ export function scoreToken({ pool, info, topHolders }: ScoreInputs): ScoreBreakd
   }
 
   // --- Holders (25): top-10 concentration (70%) + holder count (30%) ---
-  const top10 = topHolders.slice(0, 10).reduce((s, h) => s + (h.percentage || 0), 0);
+  const top10 = topHolders.length > 0
+    ? topHolders.slice(0, 10).reduce((s, h) => s + (h.percentage || 0), 0)
+    : (info?.attributes.top10_share ?? 0);
   const concentrationPart = (1 - clamp(top10 / 100, 0, 1)) * 17.5;
   const holderCount = info?.attributes.holder_count ?? null;
   const countPart = holderCount == null ? 3.75 : logScale(holderCount, 10, 50_000) * 7.5;

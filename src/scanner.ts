@@ -35,7 +35,7 @@ async function enrich(pool: Pool): Promise<ScoredToken> {
   const top10Share =
     topHolders.length > 0
       ? Math.round(topHolders.slice(0, 10).reduce((s, h) => s + (h.percentage || 0), 0) * 10) / 10
-      : null;
+      : (info?.attributes.top10_share ?? null);
   const a = pool.attributes;
   const liquidityUsd = parseFloat(a.reserve_in_usd || "0");
   const volume24hUsd = parseFloat(a.volume_usd?.h24 || "0");

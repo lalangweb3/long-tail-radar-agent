@@ -60,6 +60,9 @@ export interface TokenInfoAttributes {
   buy_tax?: number | null; // percent
   sell_tax?: number | null; // percent
   holder_count?: number | null;
+  // Live API nests holder stats; normalized in coingecko.ts.
+  holders?: { count?: number; distribution_percentage?: { top_10?: string } } | null;
+  top10_share?: number | null;
   websites?: string[];
   twitter_handle?: string | null;
   telegram_handle?: string | null;
