@@ -164,8 +164,18 @@ export async function runScan(): Promise<ScanResult> {
   for (const p of [...trending, ...screened, ...fresh]) {
     if (!seen.has(p.attributes.address)) seen.set(p.attributes.address, p);
   }
-  const pools = [...seen.values()]
-    .sort((a, b) => parseFloat(b.attributes.reserve_in_usd || "0") - parseFloat(a.attributes.reserve_in_usd || "0"))
+  // Plausibility screen: spoof pools advertise trillion-dollar reserves
+  // (fake BTC/OPENAI clones) and would top a reserve-sorted board. A real
+  // long-tail pool has sane reserves/FDV and actual trading activity.
+  const plausible = [...seen.values()].filter((p) => {
+    const reserve = parseFloat(p.attributes.reserve_in_usd || "0");
+    const fdv = p.attributes.fdv_usd ? parseFloat(p.attributes.fdv_usd) : null;
+    const vol24 = parseFloat(p.attributes.volume_usd?.h24 || "0");
+    const tx24 = (p.attributes.transactions?.h24?.buys ?? 0) + (p.attributes.transactions?.h24?.sells ?? 0);
+    return reserve >= 5_000 && reserve <= 20_000_000 && (fdv == null || fdv <= 2_000_000_000) && vol24 >= 1_000 && tx24 >= 10;
+  });
+  const pools = (plausible.length >= 4 ? plausible : [...seen.values()])
+    .sort((a, b) => parseFloat(b.attributes.volume_usd?.h24 || "0") - parseFloat(a.attributes.volume_usd?.h24 || "0"))
     .slice(0, config.scanTopN);
 
   // 2. Enrich + score (sequential to stay polite on Demo rate limits).
@@ -180,7 +190,8 @@ export async function runScan(): Promise<ScanResult> {
   // Tiered ranking: (0) non-stablecoin with holder data, (1) non-stablecoin
   // without holder data, (2) stablecoins last — each tier by score desc.
   // Stablecoins and data-incomplete tokens never sit at the top of the board.
-  const tier = (t: ScoredToken) => (t.stablecoin ? 2 : t.dataIncomplete ? 1 : 0);
+  const tier = (t: ScoredToken) =>
+    t.stablecoin ? 3 : t.score.riskFlags.includes("honeypot") ? 2 : t.dataIncomplete ? 1 : 0;
   tokens.sort((a, b) => tier(a) - tier(b) || b.score.total - a.score.total);
 
   // 3. Alerts vs previous scan.
