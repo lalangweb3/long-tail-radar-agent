@@ -10,6 +10,10 @@ Built for the **CoinGecko "Long Tail" Hackathon** (AI Agents track, Superteam Ea
 
 **https://long-tail-radar-agent.vercel.app** — Radar Board, token detail with Evidence Drawer, and the alerts feed, all on live CoinGecko data.
 
+![Radar Board](docs/screenshots/board.png)
+![Token detail with Evidence Drawer](docs/screenshots/detail.png)
+![Alerts feed](docs/screenshots/alerts.png)
+
 ## How it works
 
 Every 15 minutes the agent:
