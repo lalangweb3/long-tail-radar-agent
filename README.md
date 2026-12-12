@@ -2,16 +2,13 @@
 
 An AI agent that scans Solana **long-tail tokens 24/7** via the [CoinGecko API](https://www.coingecko.com/en/api), scores each token transparently, and surfaces **evidence-backed due-diligence memos + alerts** — so a trader can see *why* a token scores the way it does, and trace every number back to its source.
 
-Built for the **CoinGecko "Long Tail" Hackathon** (AI Agents track, Superteam Earn). Demo runs in **SAMPLE_MODE** with bundled fixtures — no API key needed. Add a key to go live.
+Built for the **CoinGecko "Long Tail" Hackathon** (AI Agents track, Superteam Earn). The live demo runs on **real CoinGecko data**: https://long-tail-radar-agent.vercel.app — SAMPLE_MODE with bundled fixtures is only the no-key fallback for local runs.
 
 > **Data by CoinGecko API** — attribution appears on every screen that shows data.
 
-## Screenshots
+## Live demo
 
-<!-- TODO: replace with real screenshots after deploy (see docs/screenshots/) -->
-![Radar Board](docs/screenshots/board.png)
-![Token detail with Evidence Drawer](docs/screenshots/detail.png)
-![Alerts feed](docs/screenshots/alerts.png)
+**https://long-tail-radar-agent.vercel.app** — Radar Board, token detail with Evidence Drawer, and the alerts feed, all on live CoinGecko data.
 
 ## How it works
 
